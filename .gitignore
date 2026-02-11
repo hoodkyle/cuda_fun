@@ -1,6 +1,7 @@
 # Python junk
 __pycache__/
 *.pyc
+*.log
 
 # environments
 .env/
@@ -11,3 +12,5 @@ data/
 
 # notebooks checkpoints
 .ipynb_checkpoints/
+
+runs/
