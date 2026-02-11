@@ -1,0 +1,13 @@
+# Python junk
+__pycache__/
+*.pyc
+
+# environments
+.env/
+.venv/
+
+# data
+data/
+
+# notebooks checkpoints
+.ipynb_checkpoints/

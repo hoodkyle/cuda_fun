@@ -1,0 +1,133 @@
+Traceback (most recent call last):
+  File "/home/kyleh/code/cuda_fun/src/train_eurostat_vit.py", line 208, in <module>
+    main()
+  File "/home/kyleh/code/cuda_fun/src/train_eurostat_vit.py", line 200, in main
+    trainer.train()
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/transformers/trainer.py", line 2325, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/transformers/trainer.py", line 2618, in _inner_training_loop
+    batch_samples, num_items_in_batch = self.get_batch_samples(epoch_iterator, num_batches, args.device)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/transformers/trainer.py", line 5654, in get_batch_samples
+    batch_samples.append(next(epoch_iterator))
+                         ^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/accelerate/data_loader.py", line 567, in __iter__
+    current_batch = next(dataloader_iter)
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 741, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 801, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 2882, in __getitems__
+    batch = self.__getitem__(keys)
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 2878, in __getitem__
+    return self._getitem(key)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 2860, in _getitem
+    formatted_output = format_table(
+                       ^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/datasets/formatting/formatting.py", line 658, in format_table
+    return formatter(pa_table, query_type=query_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/datasets/formatting/formatting.py", line 415, in __call__
+    return self.format_batch(pa_table)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/datasets/formatting/formatting.py", line 541, in format_batch
+    return self.transform(batch)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/code/cuda_fun/src/train_eurostat_vit.py", line 130, in transform
+    images = batch[image_col]
+             ~~~~~^^^^^^^^^^^
+KeyError: 'image'
+
+[DEBUG]
+{
+  "dataset_keys": [
+    "train"
+  ],
+  "train_columns": [
+    "image",
+    "label"
+  ],
+  "validation_columns": null,
+  "test_columns": null
+}
+
+[DEBUG]
+{
+  "transform_keyerror": true,
+  "batch_keys": [
+    "label"
+  ],
+  "image_col": "image",
+  "label_col": "label"
+}
+
+[TRACEBACK]
+Traceback (most recent call last):
+  File "/home/kyleh/code/cuda_fun/src/train_eurostat_vit.py", line 225, in <module>
+    main()
+  File "/home/kyleh/code/cuda_fun/src/train_eurostat_vit.py", line 217, in main
+    trainer.train()
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/transformers/trainer.py", line 2325, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/transformers/trainer.py", line 2618, in _inner_training_loop
+    batch_samples, num_items_in_batch = self.get_batch_samples(epoch_iterator, num_batches, args.device)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/transformers/trainer.py", line 5654, in get_batch_samples
+    batch_samples.append(next(epoch_iterator))
+                         ^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/accelerate/data_loader.py", line 567, in __iter__
+    current_batch = next(dataloader_iter)
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 741, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 801, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 2882, in __getitems__
+    batch = self.__getitem__(keys)
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 2878, in __getitem__
+    return self._getitem(key)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 2860, in _getitem
+    formatted_output = format_table(
+                       ^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/datasets/formatting/formatting.py", line 658, in format_table
+    return formatter(pa_table, query_type=query_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/datasets/formatting/formatting.py", line 415, in __call__
+    return self.format_batch(pa_table)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/micromamba/envs/cuda_fun/lib/python3.11/site-packages/datasets/formatting/formatting.py", line 541, in format_batch
+    return self.transform(batch)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kyleh/code/cuda_fun/src/train_eurostat_vit.py", line 142, in transform
+    raise KeyError("Missing expected image/label keys")
+KeyError: 'Missing expected image/label keys'
+
+[DEBUG]
+{
+  "dataset_keys": [
+    "train"
+  ],
+  "train_columns": [
+    "image",
+    "label"
+  ],
+  "validation_columns": null,
+  "test_columns": null
+}
